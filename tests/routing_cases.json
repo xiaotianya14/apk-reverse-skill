@@ -169,6 +169,34 @@
         "docs/FEASIBILITY-REPORT.md",
         "references/protection-map.md"
       ]
+    },
+    {
+      "task": "用户说不清广告在哪一层，删了 SDK 还在/动态插件广告",
+      "route": "SKILL.md#4 定位目标 -> references/ad-removal-layers.md",
+      "expect": [
+        "references/ad-removal-layers.md"
+      ]
+    },
+    {
+      "task": "用户要解锁VIP，问服务端说了算还是客户端说了算",
+      "route": "SKILL.md#0.5 可行性预检 -> references/paywall-authority.md",
+      "expect": [
+        "references/paywall-authority.md"
+      ]
+    },
+    {
+      "task": "不登录就进不去某页/强制绑定手机",
+      "route": "SKILL.md#4 定位目标 -> references/account-gates.md",
+      "expect": [
+        "references/account-gates.md"
+      ]
+    },
+    {
+      "task": "闪屏/弹窗/Tab去不掉，包里没有广告SDK",
+      "route": "SKILL.md#4 定位目标 -> references/server-driven-config.md",
+      "expect": [
+        "references/server-driven-config.md"
+      ]
     }
   ]
 }

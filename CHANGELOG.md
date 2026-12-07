@@ -7,6 +7,12 @@ versioning follows [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- `references/ad-removal-layers.md`：去广告分层方法论（四形态枚举 → 唯一收敛点 → init 置空 + 就绪恒假 → 三类验证证据）
+- `references/paywall-authority.md`：付费墙归属判定（「谁决定」判据表、四条 curl 证明法、假 VIP 白屏陷阱、报告模板）
+- `references/account-gates.md`：客户端闸门 vs 账号作用域数据的分类，patch 判定不 patch 提示，重签后会话丢失的处理口径
+- `references/server-driven-config.md`：服务端下发 UI 配置形态、两层 fetch 诊断、`enabled` 极性陷阱、远程重开与缓存
+- `references/pitfalls-digest.md`：自 47 条失败案例精选 14 条（整屏崩、共享 helper、证书即密钥、`resources.arsc` 未 STORED 等）
+- `tests/routing_cases.json`：新增 4 条用例覆盖上述文档路由
 - `tools/registry.json` + `scripts/tool_manager.py`：按需工具管理（检测 / 清单 / **自动安装本次必需** / 三种模式），默认 thirdparty + minimal，不打包第三方二进制，装完报告
 - `analyze_ads.py`：多次全盘 grep 合并为一次，样本 122s → 约 32s
 - `scan_premium.py`：并行预读 + 整文件正则，样本 40–44s → 18–24s（约 2 倍，输出逐字节一致）
@@ -14,6 +20,8 @@ versioning follows [Semantic Versioning](https://semver.org/).
 - README 风险提示：root / ADB / Shizuku 高风险权限与第三方工具来源提醒
 
 ### Changed
+- `SKILL.md`：§0 路由表 +5 行、§0.5 预检 +2 条、§4 定位目标 +4 行，接入上述五篇（去广告先分层、权益先定归属、登录墙先分类）
+- `THIRD-PARTY-NOTICES.md`：补 `zzusec/apk-reverse` 署名与 MIT 声明（五篇为该项目的改写，工具调用换成本仓库脚本）
 - `SKILL.md` 的 ACTION REQUIRED：工具核对改为 `plan` 后自动安装本次必需，装完告知用户；默认 thirdparty + minimal
 - `toolcheck.sh` 追加按需清单；`install_tools.sh` 支持 `--plan` / `--only <id>`，cfr/smali/baksmali/dex2jar/bundletool/mitmproxy 均可单装，单工具不再被迫整组安装
 - `SKILL.md` 瘦身：工具清单/脚本清单移到 `references/toolchain.md` / `references/scripts.md`

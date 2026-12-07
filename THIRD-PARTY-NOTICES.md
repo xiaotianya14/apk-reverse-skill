@@ -12,6 +12,12 @@
 - `Asaiuta/reverse-workbench-skill` — Copyright (c) 2026 Asaiuta；
   Copyright (c) 2026 zhaoxuya520 — original reverse-skill methodology
   (retained per MIT license terms)
+- `zzusec/apk-reverse` — Copyright (c) 2026 apk-reverse contributors
+  去广告/会员/账号门/服务端配置四篇 references（`ad-removal-layers.md`、`paywall-authority.md`、
+  `account-gates.md`、`server-driven-config.md`）与 `pitfalls-digest.md` 为对该项目
+  `ad-removal.md`、`membership-and-limits.md`、`account-gates.md`、`server-config-and-updates.md`、
+  `pitfalls.md` 的中文改写（保留结构与判断规则，工具调用替换为本项目脚本与 proot 环境可用命令）。
+  改写文本同样以 MIT 许可提供。
 
 以下 MIT 许可文本适用于上述项目：
 
@@ -20,6 +26,7 @@ MIT License
 Copyright (c) 2026 morluto
 Copyright (c) 2026 zhaoxuya520
 Copyright (c) 2026 Asaiuta
+Copyright (c) 2026 apk-reverse contributors (zzusec/apk-reverse)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

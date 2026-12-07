@@ -68,6 +68,11 @@ whenToUse: 用户提供 .apk/.apks 或要求反编译、源码恢复、广告组
 | 用户需求 | 走哪条线 |
 |---|---|
 | 广告组件清理 / 广告开关适配 / 干掉广告条 | §3 全流程 → §4 广告定位 → `references/ad-sdk-signatures.md` |
+| **广告落在哪一层 / 删了 SDK 还在 / 动态插件广告 / 广告位逐个 patch 太碎** | `references/ad-removal-layers.md`（四形态枚举 → 唯一收敛点 → init 置空 + 就绪恒假 → 三类证据验证） |
+| **VIP 到底能不能解 / 是客户端还是服务端说了算** | `references/paywall-authority.md`（「谁决定」判据表 + 十分钟 curl 证明 + 假 VIP 白屏陷阱 + 报告模板） |
+| **登录墙 / 强制绑定手机 / 游客模式 / 不登账号进不去某页** | `references/account-gates.md`（客户端闸门 vs 账号作用域数据；patch 判定不 patch 提示；重签后会话丢失怎么说） |
+| **闪屏/弹窗/公告/Tab 栏去不掉，而包里压根没有广告 SDK** | `references/server-driven-config.md`（服务端下发配置形态、两层 fetch 诊断、`enabled` 极性陷阱、远程重开与缓存） |
+| **补丁打了没效果 / 效果不对 / app 坏了 / 装不上** | `references/pitfalls-digest.md`（14 条速查：整屏崩、共享 helper、证书即密钥、`resources.arsc` 未 STORED） |
 | 源码丢了 / 要回源码 | §3 的 2-4 步 → jadx 源码 zip 交付 → `references/mobile-toolchain.md` |
 | 改功能 / 去限制 / 改判定 | §5 补丁模式 → `references/patch-patterns.md` |
 | 分析付费与权益逻辑 | §8 判级 → `references/entitlement-analysis.md` → `scripts/scan_premium.py` + `patch_method.py` |
@@ -113,6 +118,10 @@ whenToUse: 用户提供 .apk/.apks 或要求反编译、源码恢复、广告组
 - `scripts/find_api_calls.py` 服务端接口/配置来源；
 - `references/protection-map.md` 判断加固/完整性/Flutter/native；
 - 需要时 `strings`/资源/布局只读检查。
+- **去广告需求先分层**：按 `references/ad-removal-layers.md` §1 枚举四形态（SDK 内嵌 / 动态插件 / 服务端下发 / 广告闸门 UI），
+  再找唯一收敛点；三信号（dex grep + 运行时类枚举 + logcat 标签计数）全零就不要再找 SDK，直接转服务端下发形态。
+- **权益需求先定归属**：按 `references/paywall-authority.md` §1 判「谁决定」，用 §2 的四条 curl 打出 401/字段缺失证据，
+  再决定报 A/B/C/D；不要先问「要不要破解」。
 
 ### 0.5.4 判级（写进报告）
 | 级别 | 含义 | 处理 |
@@ -168,8 +177,12 @@ Triage 看四样：manifest 组件、主包类结构、`lib/` 里 `.so`、资源
 
 ### 4. 定位目标（广告/权益/数值/校验）
 - 广告：按 §4 与 `references/ad-sdk-signatures.md`，用 `analyze_ads.py` 给候选，再确认调用链。
+  确认「在哪一层」用 `references/ad-removal-layers.md`（形态 A/B/C/D）；打补丁前先数调用方，避免 `pitfalls-digest.md` D6。
 - 权益 / 数值：先跑 `scan_premium.py` 出候选（付费点 SDK、判定方法、货币字段、存档点、接口、校验），
-  再按 §8 判级走 `entitlement-analysis.md` / `value-logic-analysis.md`。
+  再按 §8 判级走 `entitlement-analysis.md` / `value-logic-analysis.md`；
+  「能不能解」的证明与措辞用 `references/paywall-authority.md`。
+- 登录/绑定墙：`references/account-gates.md`——先分类「客户端闸门 vs 账号作用域数据」，再决定 patch 哪个判定。
+- 闪屏/弹窗/公告/Tab：先看 `references/server-driven-config.md`，别在传输层拦配置端点（`pitfalls-digest.md` D5）。
 
 ### 5. 打补丁
 按 §5 与 `references/patch-patterns.md`。优先级：**授权壳/校验放行 > 权益判定/数值 > 删广告加载调用 > 清单清理 > 布局占位清理**。
